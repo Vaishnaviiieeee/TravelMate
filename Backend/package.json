@@ -1,0 +1,23 @@
+{
+ "name": "travelmate",
+ "private": true,
+ "scripts": {
+  "start": "node --env-file=.env server.js",
+  "admin": "node --env-file=.env create-admin.js",
+  "import-places": "node --env-file=.env import-places.js",
+  "test": "node --test --test-concurrency=1 --test-force-exit test/api.test.js"
+ },
+ "dependencies": {
+  "adm-zip": "^0.6.1",
+  "bcryptjs": "^2.4.3",
+  "express": "^4.21.2",
+  "express-mysql-session": "^3.0.3",
+  "express-rate-limit": "^8.7.6",
+  "express-session": "^1.18.1",
+  "helmet": "^9.0.0",
+  "mysql2": "^3.11.5"
+ },
+ "engines": {
+  "node": ">=20.6"
+ }
+}

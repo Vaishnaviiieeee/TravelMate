@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TravelMate | Reports</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<div id="dash" style="height:auto;min-height:858px">
+<nav id="nav" data-active="Reports"></nav>
+<div class="col" style="flex:1;min-width:0;padding:32px">
+<div id="top" data-title="Reports" data-sub="Platform statistics for travelers, guides and trips."></div>
+
+<div class="line"><div class="tabs2" id="metrics"></div><div style="display:flex;gap:12px;align-items:center"><select id="range" style="border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;font-size:14px;background:#fff"></select><button class="primary" id="export">Export CSV</button></div></div>
+<div id="state"></div><div id="kpis" style="display:flex;gap:20px"></div>
+<div class="card pad" style="padding:22px;gap:16px"><p style="font-size:16px;font-weight:700" id="chart-title"></p><div id="chart"></div></div>
+<div style="display:flex;gap:24px;align-items:flex-start"><div class="card pad" id="dests" style="flex:1;padding:22px;gap:14px"></div><div class="card pad" id="guides" style="flex:1;padding:22px;gap:6px"></div></div>
+</div></div>
+<div id="toast" hidden></div>
+<script src="common.js"></script>
+<script src="admin-reports.js"></script>
+</body></html>

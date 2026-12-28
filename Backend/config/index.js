@@ -21,5 +21,6 @@ module.exports={
     archive:env.ARCHIVE_URL||'https://archive-api.open-meteo.com/v1/archive',
     wiki:env.WIKI_URL||'https://en.wikipedia.org/api/rest_v1/page/summary/'
   },
-  userAgent:'TravelMate-student-project'
+  // Wikipedia and OpenStreetMap ask for a way to contact you; set CONTACT_EMAIL in .env.
+  userAgent:'TravelMate-student-project'+(env.CONTACT_EMAIL?' ('+env.CONTACT_EMAIL+')':'')
 };

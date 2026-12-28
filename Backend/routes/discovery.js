@@ -10,8 +10,8 @@ router.get('/destinations',anyUser,wrap(async(req,res)=>{
   const t=await trips.current(req.user.id);let mine=[];
   if(t)mine=chips((await db.execute('SELECT details FROM trips WHERE id=?',[t.id]))[0][0].details);
   if(!mine.length){const [pr]=await db.execute('SELECT data FROM user_prefs WHERE user_id=?',[req.user.id]);try{mine=pr[0]?JSON.parse(pr[0].data).interests||[]:[]}catch(e){}}
-  const photos=await DEST.photos(db);
-  res.json({interests:mine,list:DEST.list.map(d=>{const matched=d.tags.filter(x=>mine.includes(x)),p=photos.get(d.name)||{};
+  const {map:photos,pending}=await DEST.photos(db);
+  res.json({interests:mine,pending,list:DEST.list.map(d=>{const matched=d.tags.filter(x=>mine.includes(x)),p=photos.get(d.name)||{};
     return {...d,photo:p.photo||'',blurb:p.blurb||'',matched,score:mine.length?Math.round(matched.length/mine.length*100):0}}).sort((a,b)=>b.score-a.score||a.rank-b.rank)});
 }));
 router.get('/places',anyUser,wrap(async(req,res)=>{
@@ -21,15 +21,10 @@ router.get('/places',anyUser,wrap(async(req,res)=>{
 }));
 router.get('/place-info',anyUser,wrap(async(req,res)=>{
   const name=String(req.query.name||'').slice(0,100),country=String(req.query.country||'').slice(0,60),key=(name+'|'+country).slice(0,100);
-  const [c]=await db.execute('SELECT photo,blurb FROM dest_photos WHERE name=?',[key]);if(c.length)return res.json(c[0]);
-  for(const title of [name+',_'+country,name]){
-    const r=await fetch(external.wiki+encodeURIComponent(title.replace(/ /g,'_')),{headers:{'User-Agent':userAgent},signal:AbortSignal.timeout(8000)}).catch(()=>null);
-    if(!r||!r.ok){console.error('Wikipedia:',title,r?r.status:'no connection');continue}
-    const j=await r.json();if(j.type==='disambiguation')continue;
-    const info={photo:(j.thumbnail&&j.thumbnail.source||'').replace(/\/\d+px-/,'/640px-'),blurb:(j.extract||'').split('. ').slice(0,2).join('. ').slice(0,260)};
-    await db.execute('REPLACE INTO dest_photos VALUES (?,?,?)',[key,info.photo,info.blurb]);return res.json(info);
-  }
-  res.json({photo:'',blurb:''});
+  const [c]=await db.execute('SELECT photo,blurb FROM dest_photos WHERE name=?',[key]);if(DEST.usable(c[0]))return res.json(c[0]);
+  const info=await DEST.lookup([country?name+', '+country:name,name],(name+' '+country).trim());
+  if(info.photo)await DEST.save(db,key,info);
+  res.json(info);
 }));
 router.get('/explore',anyUser,wrap(async(req,res)=>{
   const name=String(req.query.name||'').trim().slice(0,100),lat=Number(req.query.lat),lng=Number(req.query.lng);if(!name)return res.json({places:[],tags:[]});

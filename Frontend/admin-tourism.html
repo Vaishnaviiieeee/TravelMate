@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TravelMate | Tourism Database</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<div id="dash" style="height:auto;min-height:858px">
+<nav id="nav" data-active="Tourism Database"></nav>
+<div class="col" style="flex:1;min-width:0;padding:32px">
+<div id="top" data-title="Tourism database" data-sub="Manage destinations, attractions, categories and visiting details."></div>
+
+<div class="line"><div class="tabs2" id="tabs"></div><div style="display:flex;gap:12px;align-items:center"><input id="q" placeholder="Search…" style="width:260px;padding:10px 14px;font-size:13px"><button class="primary" id="add">+ Add attraction</button></div></div>
+<div id="state"></div><div class="card pad" style="padding:20px"><div id="table"></div></div>
+<div class="card pad" id="formcard" style="padding:24px;gap:16px" hidden><p style="font-size:16px;font-weight:700" id="ftitle">Add attraction</p>
+ <div style="display:flex;gap:16px"><label class="fld" style="flex:1">Name<input id="f-name" maxlength="120"></label><label class="fld" style="flex:1">Destination<input id="f-dest" list="dest-list" maxlength="100" placeholder="For example: Jaipur"></label><datalist id="dest-list"></datalist><label class="fld" style="flex:1">Category<select id="f-cat" style="padding:12px;border-radius:10px;border:1px solid #e2e8f0"></select></label><label class="fld" style="flex:1">Entry fee (₹)<input id="f-fee" type="number" min="0" value="0"></label></div>
+ <div style="display:flex;gap:16px"><label class="fld" style="flex:1">Latitude<input id="f-lat" type="number" step="0.0001"></label><label class="fld" style="flex:1">Longitude<input id="f-lng" type="number" step="0.0001"></label><label class="fld" style="flex:1">Opening hours<input id="f-hours" maxlength="80" placeholder="9:00 AM – 5:00 PM"></label><label class="fld" style="flex:1">Visit time (hours)<input id="f-dur" type="number" min="0.5" max="24" step="0.5" value="2"></label></div>
+ <label class="fld" style="width:220px">Status<select id="f-status" style="padding:12px;border-radius:10px;border:1px solid #e2e8f0"><option>Active</option><option>Draft</option></select></label>
+ <p id="ferr" style="color:#b91c1c;font-size:13px" hidden></p><div style="display:flex;gap:12px"><button class="primary" id="save">Save attraction</button><button id="clear">Cancel</button></div></div>
+</div></div>
+<div id="toast" hidden></div>
+<script src="common.js"></script>
+<script src="admin-tourism.js"></script>
+</body></html>

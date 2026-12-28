@@ -1,6 +1,7 @@
 // Test helpers: refuses to run on a real database, starts fake external services, and gives a small browser-like client with cookies and CSRF.
 const http=require('http'),bcrypt=require('bcryptjs');
 if(!/test/i.test(process.env.DB_NAME||''))throw new Error('Tests only run on a database whose name contains "test" (set DB_NAME=travelmate_test).');
+process.env.NODE_ENV='test'; // emails are kept in memory, never really sent
 process.env.SESSION_SECRET=process.env.SESSION_SECRET||'test-secret-test-secret';
 
 // Stand-ins for OpenStreetMap (Nominatim, Overpass, OSRM), Open-Meteo and Wikipedia so the tests do not depend on the internet.

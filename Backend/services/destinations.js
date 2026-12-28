@@ -26,7 +26,7 @@ const list=[
   D('Delhi','Delhi',['Heritage', 'Food', 'Shopping'],'Delhi','Oct – Mar',['Red Fort', 'India Gate', 'Qutub Minar']),
   D('Kolkata','West Bengal',['Heritage', 'Food', 'Spirituality'],'Kolkata','Oct – Mar',['Victoria Memorial', 'Howrah Bridge', 'Dakshineswar Temple']),
   D('Chennai','Tamil Nadu',['Beaches', 'Food', 'Heritage'],'Chennai','Nov – Feb',['Marina Beach', 'Kapaleeshwarar Temple', 'Fort St. George']),
-  D('Hyderabad','Telangana',['Heritage', 'Food', 'Shopping'],'Hyderabad','Oct – Mar',['Hyderabad', 'Golconda Fort', 'Ramoji Film City']),
+  D('Hyderabad','Telangana',['Heritage', 'Food', 'Shopping'],'Hyderabad','Oct – Mar',['Charminar', 'Golconda Fort', 'Ramoji Film City']),
   D('Bengaluru','Karnataka',['Nightlife', 'Food', 'Shopping'],'Bangalore','Oct – Feb',['Lalbagh', 'Bangalore Palace', 'Cubbon Park']),
   D('Kochi','Kerala',['Heritage', 'Food', 'Beaches'],'Kochi','Oct – Mar',['Fort Kochi', 'Chinese fishing nets', 'Mattancherry Palace']),
   D('Gokarna','Karnataka',['Beaches', 'Spirituality', 'Adventure'],'Gokarna,_Karnataka','Oct – Mar',['Om Beach', 'Mahabaleshwar Temple', 'Kudle Beach']),
@@ -42,7 +42,7 @@ const list=[
   D('Rameswaram','Tamil Nadu',['Spirituality', 'Beaches'],'Rameswaram','Oct – Apr',['Ramanathaswamy Temple', 'Pamban Bridge', 'Dhanushkodi']),
   D('Kanyakumari','Tamil Nadu',['Spirituality', 'Beaches'],'Kanyakumari','Oct – Mar',['Vivekananda Rock Memorial', 'Thiruvalluvar Statue', 'Sunrise point']),
   D('Tirupati','Andhra Pradesh',['Spirituality'],'Tirupati','Sep – Feb',['Tirumala Temple', 'Sri Kapileswara Temple', 'Talakona Waterfall']),
-  D('Aurangabad','Maharashtra',['Heritage'],'Aurangabad','Oct – Mar',['Ajanta Caves', 'Ellora Caves', 'Bibi Ka Maqbara']),
+  D('Aurangabad','Maharashtra',['Heritage'],'Chhatrapati_Sambhajinagar','Oct – Mar',['Ajanta Caves', 'Ellora Caves', 'Bibi Ka Maqbara']),
   D('Lonavala','Maharashtra',['Adventure', 'Food'],'Lonavala','Jun – Sep, Nov – Feb',['Bhushi Dam', 'Karla Caves', "Tiger's Leap"]),
   D('Mahabaleshwar','Maharashtra',['Adventure', 'Food'],'Mahabaleshwar','Oct – Jun',['Venna Lake', "Elephant's Head Point", 'Pratapgad Fort']),
   D('Nashik','Maharashtra',['Spirituality', 'Food'],'Nashik','Oct – Mar',['Trimbakeshwar Temple', 'Sula Vineyards', 'Pandavleni Caves']),
@@ -123,19 +123,65 @@ const list=[
   D('Banff','Canada',['Adventure', 'Wildlife'],'Banff','Jun – Sep',['Lake Louise', 'Moraine Lake', 'Banff Gondola'],'Canada')
 ].map((d,rank)=>({...d,rank}));
 
-const failed=new Map();
+/* ---------- Photos ---------- */
+// Wikimedia only serves thumbnails at fixed widths; any other width (such as 640px) is refused.
+const STEPS=[960,500,330,250];
+const NOT_A_PHOTO=/\.svg|locator|location_map|[_-]map[_.)-]|map_of_|flag_of_|coat_of_arms|emblem_of|seal_of|logo/i;
+const imageFrom=j=>{
+  const clean=x=>String(x&&x.source||'').split('?')[0];
+  const thumb=clean(j.thumbnail),full=j.originalimage&&j.originalimage.width||0;
+  if(!thumb||NOT_A_PHOTO.test(thumb))return '';
+  if(!thumb.includes('/thumb/')&&full)return thumb; // already the original file
+  const size=full?STEPS.find(s=>s<full):330;
+  return size?thumb.replace(/\/\d+px-/,'/'+size+'px-'):clean(j.originalimage);
+};
+const getJson=async url=>{
+  const r=await fetch(url,{headers:{'User-Agent':userAgent},signal:AbortSignal.timeout(8000)}).catch(()=>null);
+  if(r&&r.ok)return r.json().catch(()=>null);
+  if(!r||r.status!==404)console.error('Wikipedia:',r?r.status:'no connection',String(url));
+  return null;
+};
+// Tries each article title in turn, then a Wikipedia search, until one has a real photo.
+const lookup=async(titles,search)=>{
+  let blurb='';
+  for(const title of titles){
+    const j=await getJson(WIKI+encodeURIComponent(title.replace(/ /g,'_')));
+    if(!j||j.type==='disambiguation')continue;
+    blurb=blurb||(j.extract||'').split('. ').slice(0,2).join('. ').slice(0,260);
+    const photo=imageFrom(j);if(photo)return {photo,blurb};
+  }
+  const url=new URL('/w/api.php',WIKI);
+  url.search=new URLSearchParams({action:'query',format:'json',generator:'search',gsrsearch:search,gsrlimit:'5',prop:'pageimages',piprop:'thumbnail|original',pithumbsize:'960'});
+  const found=await getJson(url);
+  for(const p of Object.values(found&&found.query&&found.query.pages||{}).sort((a,b)=>a.index-b.index)){
+    const photo=imageFrom({thumbnail:p.thumbnail,originalimage:p.original});if(photo)return {photo,blurb};
+  }
+  return {photo:'',blurb};
+};
+// Saved rows with no photo, or with the old refused 640px address, are fetched again.
+const usable=r=>!!(r&&r.photo&&!r.photo.includes('/640px-'));
+const save=(db,name,info)=>db.execute('REPLACE INTO dest_photos VALUES (?,?,?)',[name,info.photo,info.blurb]);
+
+const failed=new Map();let loading=null;
 exports.list=list;
+exports.lookup=lookup;
+exports.usable=usable;
+exports.save=save;
 exports.photos=async db=>{
-  const [rows]=await db.execute('SELECT * FROM dest_photos');const map=new Map(rows.map(r=>[r.name,r]));
+  const read=async()=>new Map((await db.execute('SELECT * FROM dest_photos'))[0].filter(usable).map(r=>[r.name,r]));
+  const map=await read();
   const todo=list.filter(d=>!map.has(d.name)&&!(failed.get(d.name)>Date.now()));
-  const work=(async()=>{for(let i=0;i<todo.length;i+=10)await Promise.allSettled(todo.slice(i,i+10).map(async d=>{
-    try{
-      const r=await fetch(WIKI+d.wiki,{headers:{'User-Agent':userAgent},signal:AbortSignal.timeout(8000)});
-      if(!r.ok)throw new Error(r.status);const j=await r.json();
-      const photo=(j.thumbnail&&j.thumbnail.source||'').replace(/\/\d+px-/,'/640px-'),blurb=(j.extract||'').split('. ').slice(0,2).join('. ').slice(0,260);
-      await db.execute('REPLACE INTO dest_photos VALUES (?,?,?)',[d.name,photo,blurb]);map.set(d.name,{photo,blurb});
-    }catch(e){failed.set(d.name,Date.now()+10*60*1000)}
-  }))})();
-  await Promise.race([work,new Promise(ok=>setTimeout(ok,6000))]);
-  return map;
+  if(todo.length&&!loading)loading=(async()=>{
+    for(let i=0;i<todo.length;i+=5)await Promise.all(todo.slice(i,i+5).map(async d=>{
+      try{
+        const info=await lookup([d.wiki,...d.sights],d.name+' '+d.country);
+        if(info.photo)await save(db,d.name,info);else failed.set(d.name,Date.now()+2*60*1000);
+      }catch(e){failed.set(d.name,Date.now()+2*60*1000)}
+    }));
+  })().finally(()=>{loading=null});
+  if(!loading)return {map,pending:false};
+  let done=false,timer;
+  await Promise.race([loading.then(()=>{done=true}),new Promise(ok=>{timer=setTimeout(ok,6000)})]);
+  clearTimeout(timer);
+  return {map:await read(),pending:!done};
 };

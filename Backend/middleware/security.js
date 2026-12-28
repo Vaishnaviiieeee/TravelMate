@@ -9,7 +9,7 @@ exports.headers=helmet({
     scriptSrcAttr:["'unsafe-inline'"],
     styleSrc:["'self'","'unsafe-inline'",'https://fonts.googleapis.com','https://cdnjs.cloudflare.com'],
     fontSrc:["'self'",'https://fonts.gstatic.com'],
-    imgSrc:["'self'",'data:','https://upload.wikimedia.org','https://*.tile.openstreetmap.org','https://tile.openstreetmap.org'],
+    imgSrc:["'self'",'data:','https://upload.wikimedia.org','https://thumb.wikimedia.org','https://*.tile.openstreetmap.org','https://tile.openstreetmap.org'],
     connectSrc:["'self'"],objectSrc:["'none'"],frameAncestors:["'none'"],baseUri:["'self'"],formAction:["'self'"],
     upgradeInsecureRequests:config.cookieSecure?[]:null}},
   crossOriginEmbedderPolicy:false

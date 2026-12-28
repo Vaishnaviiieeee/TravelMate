@@ -1,7 +1,7 @@
 """Opens every page as each role and checks for script errors, broken pages and error boxes. Needs the test server (node test/e2e/server.js)."""
 import sys,time,datetime,glob,os
 from playwright.sync_api import sync_playwright
-B='http://127.0.0.1:3300/';N=str(int(time.time()));PUB=os.path.join(os.path.dirname(__file__),'..','..','public')
+B='http://127.0.0.1:3300/';N=str(int(time.time()));PUB=os.path.join(os.path.dirname(__file__),'..','..','..','Frontend')
 pages=sorted(os.path.basename(f) for f in glob.glob(PUB+'/*.html'))
 traveler=[p for p in pages if not p.startswith(('guide-','admin-','signup','login'))]+['guide-explore.html'][:0]
 guide=[p for p in pages if p.startswith('guide-')];admin=[p for p in pages if p.startswith('admin-')]
@@ -28,13 +28,11 @@ def sweep(page,names,label):
 with sync_playwright() as pw:
     b=pw.chromium.launch();ctx=lambda:b.new_context(viewport={'width':1440,'height':900}).new_page()
     sweep(ctx(),public,'public')
-    T=ctx();T.goto(B+'login.html');api(T,'POST','/api/register',{'name':'Sweep Traveler','email':f'sw{N}@x.in','password':'abcd123!','role':'traveler'})
+    T=ctx();T.goto(B+'login.html');api(T,'POST','/api/login',{'email':'traveler@test.in','password':'abcd123!'})
     start=(datetime.date.today()+datetime.timedelta(days=30)).isoformat()
     api(T,'POST','/api/trips',{'destination':'Jaipur, India','start':start,'days':2,'budget':20000,'details':{'chips':['Heritage']}})
-    G=ctx();G.goto(B+'login.html');api(G,'POST','/api/register',{'name':'Sweep Guide','email':f'sg{N}@x.in','password':'abcd123!','role':'guide'})
+    G=ctx();G.goto(B+'login.html');api(G,'POST','/api/login',{'email':'guide@test.in','password':'abcd123!'})
     A=ctx();A.goto(B+'login.html');api(A,'POST','/api/login',{'email':'admin@test.in','password':'AdminPass1'})
-    gid=[x for x in api(A,'GET','/api/admin/guides')['data'] if x['email']==f'sg{N}@x.in'][0]['id'];api(A,'POST',f'/api/admin/guides/{gid}',{'approve':True})
-    api(G,'POST','/api/login',{'email':f'sg{N}@x.in','password':'abcd123!'})
     sweep(T,traveler+['explore.html?d=Goa','explore.html?q=fort','explore.html?d=Berlin&c=Germany&lat=52.5&lng=13.4'],'traveler')
     sweep(G,guide+['guide-explore.html?d=Goa'],'guide');sweep(A,admin+['admin-explore.html?d=Bali','admin-approvals.html?tab=users'],'admin')
     # each role must be kept out of the others' pages

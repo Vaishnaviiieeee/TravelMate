@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TravelMate | Guide profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="gprofile">
+<div id="page"><div id="wiz">
+<h1>Set up your guide profile</h1>
+<p class="sub">Travelers will see this when they search for local guides.</p>
+<div class="alert" id="warn" hidden></div>
+<div class="r2"><label class="fld">Base location<input id="loc" placeholder="Panaji, Goa"></label><label class="fld">Experience (years)<input id="years" type="number" min="0" placeholder="9"></label><label class="fld">Price per day (₹)<input id="price" type="number" min="0" placeholder="1800"></label></div>
+<h4>Languages you speak</h4>
+<div class="chips2" id="langs"><span>English</span><span>Hindi</span><span>Konkani</span><span>Marathi</span><span>French</span></div>
+<h4>Specialties</h4>
+<div class="chips2" id="specs"><span>Heritage</span><span>Food &amp; culture</span><span>Adventure</span><span>Beaches</span><span>Photography</span></div>
+<h4>Weekly availability</h4>
+<div class="chips2" id="days"><span class="sel">Mon</span><span class="sel">Tue</span><span class="sel">Wed</span><span class="sel">Thu</span><span class="sel">Fri</span><span class="sel">Sat</span><span class="sel">Sun</span></div>
+<label class="fld">About you<textarea id="about" placeholder="Tell travelers about yourself and the tours you offer."></textarea></label>
+<div class="actions"><button id="back">Back</button><button class="primary" id="next">Continue</button></div>
+</div></div>
+<div id="toast" hidden></div>
+<script src="common.js"></script>
+<script src="wizard.js"></script>
+<script src="signup.js"></script>
+</body></html>

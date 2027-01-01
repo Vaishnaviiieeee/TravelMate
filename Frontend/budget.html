@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TravelMate | Budget Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<div id="dash" style="height:auto;min-height:858px">
+<nav id="nav" data-active="Budget Tracker"></nav>
+<div class="col" style="flex:1;min-width:0;padding:32px">
+<div id="top" data-title="Budget tracker" data-sub="Loading your trip…"></div>
+
+<div class="line" style="justify-content:flex-end;gap:12px"><button id="export">Export report</button><button class="primary" id="add">+ Add expense</button></div>
+<div id="state"></div>
+<div id="main" class="col" style="gap:24px">
+<div id="stats" style="display:flex;gap:20px"></div>
+<div style="display:flex;gap:24px;align-items:flex-start">
+  <div class="col" style="flex:1;min-width:0"><div class="card pad" id="cats" style="padding:20px"></div><div class="card pad" id="recent" style="padding:20px"></div></div>
+  <div class="col" style="width:340px"><div class="card pad" id="donut"></div><div class="card pad" id="insights" style="background:#ffedd5;border-color:#ffedd5"></div></div>
+</div></div>
+<div id="modal" hidden style="position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:100;display:flex;align-items:center;justify-content:center"><div id="modal-box" class="card pad" style="width:420px;padding:24px;gap:14px;overflow:visible"></div></div>
+</div></div>
+<div id="toast" hidden></div>
+<script src="common.js"></script>
+<script src="budget.js"></script>
+</body></html>

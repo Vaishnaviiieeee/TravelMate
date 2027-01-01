@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TravelMate | Plan a Trip</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<div id="dash" style="height:auto;min-height:858px">
+<nav id="nav" data-active="Plan a Trip"></nav>
+<div class="col" style="flex:1;min-width:0;padding:32px">
+<div id="top" data-title="Plan your trip" data-sub="Tell us your preferences and we’ll build a personalized itinerary."></div>
+
+<div style="display:flex;gap:24px;align-items:flex-start">
+<form id="form" class="card" style="flex:1;padding:28px;display:flex;flex-direction:column;gap:22px" novalidate>
+  <h3>Destination &amp; dates</h3>
+  <div style="display:flex;gap:16px">
+    <label class="fld" style="flex:2">Destination<input id="dest" placeholder="For example: Jaipur, India" maxlength="150" required></label>
+    <label class="fld" style="flex:1">Start date<input id="start" type="date" required></label>
+    <label class="fld" style="flex:1">Number of days<input id="days" type="number" min="1" max="60" value="3" required></label>
+  </div>
+  <div class="line"><h3>Total budget (₹)</h3><b id="budget-text" style="font-size:20px;color:#0f766e"></b></div>
+  <input id="budget-range" type="range" min="5000" max="500000" step="1000" style="width:100%;padding:0;border:0">
+  <label class="fld" style="max-width:240px">Exact amount<input id="budget" type="number" min="0" step="500"></label>
+  <h3>Interests</h3><div class="chips2" id="interests"></div>
+  <div style="display:flex;gap:24px"><div style="flex:1"><h3 style="margin-bottom:10px">Travel style</h3><div class="tabs" id="style"></div></div><div style="flex:1"><h3 style="margin-bottom:10px">Group type</h3><div class="tabs" id="group"></div></div></div>
+  <p id="form-error" style="color:#b91c1c;font-size:13px;white-space:normal" hidden></p>
+</form>
+<div class="col" style="width:340px;gap:20px"><div class="card pad" style="padding:24px;gap:14px"><h3 style="font-size:16px" id="sum-title">Trip summary</h3><div id="summary" class="col" style="gap:12px"></div>
+  <button class="primary" id="save"></button><button id="companions">Find companions</button><button id="cancel" hidden>Cancel</button></div></div></div>
+</div></div>
+<div id="toast" hidden></div>
+<script src="common.js"></script>
+<script src="plan-trip.js"></script>
+</body></html>

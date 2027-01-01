@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TravelMate | Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<div id="dash" style="height:auto;min-height:858px">
+<nav id="nav" data-active="Dashboard"></nav>
+<div class="col" style="flex:1;min-width:0;padding:32px">
+<div id="top" data-title="Dashboard" data-sub="Here’s what’s happening with your trips."></div>
+
+<div id="stats" style="display:flex;gap:20px"></div>
+<div style="display:flex;gap:24px;align-items:flex-start"><div class="col" style="flex:1;min-width:0">
+  <div class="card" id="trip-card" style="display:flex;min-height:200px"></div>
+  <div class="card pad" id="trips"></div>
+  <div class="line"><p style="font-size:18px;font-weight:700">Recommended for you</p><span class="link" id="see-all" style="font-size:13px;cursor:pointer">See all</span></div>
+  <div id="recs" style="display:flex;gap:20px;flex-wrap:wrap"></div></div>
+  <div class="col" style="width:340px"><div class="card pad"><div class="line"><p style="font-size:16px;font-weight:700">Suggested companions</p><span class="link" data-go="Companions" style="font-size:13px;cursor:pointer">View all</span></div><div id="people" class="col" style="gap:12px"></div></div>
+  <div class="card pad"><p style="font-size:16px;font-weight:700">Trip checklist</p><div id="checks" class="col" style="gap:12px"></div></div></div></div>
+</div></div>
+<div id="toast" hidden></div>
+<script src="common.js"></script>
+<script src="dashboard.js"></script>
+</body></html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TravelMate | Verify email</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="verify">
+<div id="page">
+  <div id="wiz">
+    <h1>Verify your email</h1>
+    <p class="sub">We sent a 6-digit verification code to <strong id="email-display"></strong>.</p>
+    <div class="alert" id="warn" hidden></div>
+    <label class="fld">Verification code
+      <input id="otp" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit code">
+    </label>
+    <div class="actions">
+      <button id="resend">Resend code</button>
+      <button class="primary" id="verify">Verify email</button>
+    </div>
+  </div>
+</div>
+<div id="toast" hidden></div>
+<script src="common.js"></script>
+<script src="wizard.js"></script>
+<script src="signup.js"></script>
+</body>
+</html>

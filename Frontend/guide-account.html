@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TravelMate | My account</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<div id="dash" style="height:auto;min-height:858px">
+<nav id="nav" data-active=""></nav>
+<div class="col" style="flex:1;min-width:0;padding:32px">
+<div id="top" data-title="My account" data-sub="Your details, privacy and password."></div>
+<div id="state"></div>
+<div style="display:flex;gap:24px;align-items:flex-start">
+ <form id="profile" class="card" style="flex:1;padding:28px;display:flex;flex-direction:column;gap:18px" novalidate><h3>Your details</h3>
+  <label class="fld">Full name<input id="name" maxlength="100"></label><label class="fld">Email (used to log in)<input id="email" disabled></label><label class="fld">Phone<input id="phone" maxlength="30"></label>
+  <label id="privacy" class="fld" style="flex-direction:row;align-items:center;gap:10px;display:none"><input id="discoverable" type="checkbox" style="width:18px;height:18px;padding:0"> Let other travelers find me in companion matching</label>
+  <p id="p-msg" style="font-size:13px" hidden></p><div><button class="primary" type="submit">Save details</button></div></form>
+ <form id="password" class="card" style="width:380px;padding:28px;display:flex;flex-direction:column;gap:18px" novalidate><h3>Change password</h3>
+  <label class="fld">Current password<input id="current" type="password" autocomplete="current-password"></label><label class="fld">New password<input id="new" type="password" autocomplete="new-password"></label>
+  <p class="g small" style="white-space:normal">At least 8 characters, with a letter and a number.</p><p id="w-msg" style="font-size:13px" hidden></p><div><button class="primary" type="submit">Change password</button></div></form></div>
+</div></div>
+<div id="toast" hidden></div>
+<script src="common.js"></script>
+<script src="account.js"></script>
+</body></html>
